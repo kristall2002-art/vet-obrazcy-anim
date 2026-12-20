@@ -1,0 +1,28 @@
+/* Готовые анимации на страницах сайта ветклиники (la_deco.py, 20.12): рядом с заголовком, полосой по верху блока, стая птиц фоном шапки */
+.lh{display:flex;align-items:center;gap:14px;margin:0 0 clamp(12px,1.6vw,18px)}
+.lh>h1,.lh>h2{margin:0;flex:1 1 auto;min-width:0}
+.lh>.la{flex:none;width:clamp(86px,10vw,132px);aspect-ratio:1}
+.la{pointer-events:none}
+.lbs{position:relative;overflow:hidden}
+.lbs>.wrap{position:relative;z-index:1}
+.lband{position:absolute;left:0;right:0;top:0;height:clamp(96px,10vw,132px);z-index:0;pointer-events:none}
+.sec.lbp{padding-top:calc(clamp(96px,10vw,132px) + 8px)}
+.lband .la{position:absolute;top:0;height:100%;aspect-ratio:1}
+.lband.walk .la:first-child{left:6%}
+.lband.walk .la+.la{left:auto;right:10%;transform:scaleX(-1)}
+.lband.fly .la{left:0;animation:lafly 24s linear infinite}
+@keyframes lafly{from{transform:translateX(-18vw)}to{transform:translateX(104vw)}}
+.lsky{position:absolute;left:0;right:0;top:0;height:80%;z-index:0;pointer-events:none}
+.lsky .la{width:100%;height:100%}
+.cover.lbs>.lsky{height:min(46vh,380px);z-index:1}
+.lvt{position:absolute;inset:0;z-index:0;pointer-events:none}
+.v01 .lvt{--lv1:#0f9d84;--lv2:#14302a}
+.v08 .lvt{--lv1:#1a1a1a;--lv2:#7a6200}
+.v15 .lvt{--lv1:#ff5a36;--lv2:#f1f1f1}
+html[data-alt="1"] .v01 .lvt{--lv1:#3fd1b3;--lv2:#e4f4ef}
+html[data-alt="1"] .v08 .lvt{--lv1:#ffd84a;--lv2:#fff3c4}
+html[data-alt="1"] .v15 .lvt{--lv1:#ff5a36;--lv2:#141414}
+.cover.lbs>.lvt{bottom:auto;height:min(46vh,380px);z-index:1}
+@media (max-width:560px){.lband.walk .la+.la{display:none}.lsky{height:100%}.lsky .la{position:absolute;left:-60%;width:220%}}
+@media (prefers-reduced-motion:reduce){.lband.fly .la{animation:none;left:62%}}
+html[data-hc="1"] .la,html[data-hc="1"] .lband,html[data-hc="1"] .lsky,html[data-hc="1"] .lvt{display:none!important}

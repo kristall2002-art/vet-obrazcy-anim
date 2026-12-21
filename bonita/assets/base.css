@@ -184,6 +184,7 @@ html[data-hc="1"] .mapwrap iframe{display:block!important}
 .ctiles .t{background:var(--card);border-radius:var(--r,20px);padding:24px;display:flex;flex-direction:column;gap:6px;min-width:0;box-shadow:var(--sh,none)}
 .ctiles .t svg{width:28px;height:28px;color:var(--accent);margin-bottom:10px}
 .ctiles .big{grid-row:span 2;justify-content:center}
+.ctiles .t .btns{margin-top:12px;justify-content:flex-start}.ctiles .t .btns svg{margin:0}
 .ctiles .xl{font-family:var(--fh);font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:800;text-decoration:none}
 .ctiles .mapt{grid-column:span 2;padding:0;overflow:hidden}
 .ctiles .mapt .mapwrap{height:100%;border-radius:0}

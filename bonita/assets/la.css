@@ -1,0 +1,22 @@
+/* Готовые анимации на страницах сайта ветклиники (la_deco.py, 21.12): рядом с заголовком, полосой по верху блока, рядом с кнопкой */
+.lh{display:flex;align-items:center;gap:14px;margin:0 0 clamp(12px,1.6vw,18px)}
+.lh>h1,.lh>h2{margin:0;flex:1 1 auto;min-width:0}
+.lh>.la{flex:none;width:clamp(86px,10vw,132px);aspect-ratio:1}
+.la{pointer-events:none}
+.lbs{position:relative;overflow:hidden}
+.lbs>.wrap{position:relative;z-index:1}
+.lband{position:absolute;left:0;right:0;top:0;height:clamp(96px,10vw,132px);z-index:0;pointer-events:none}
+.sec.lbp{padding-top:calc(clamp(96px,10vw,132px) + 8px)}
+.lband .la{position:absolute;top:0;height:100%;aspect-ratio:1}
+.lband.fly .la{left:0;animation:lafly 24s linear infinite}
+@keyframes lafly{from{transform:translateX(-18vw)}to{transform:translateX(104vw)}}
+.lband.run .la[data-la="14"]{left:8%;transform:rotate(90deg)}
+.lband.run .la[data-la="14"]+.la[data-la="14"]{left:auto;right:8%}
+.lband.run .la[data-la="02"]{left:0;aspect-ratio:681/391;animation:larun 14s linear infinite}
+@keyframes larun{from{transform:translateX(-32vw)}to{transform:translateX(104vw)}}
+.v15 .la[data-la="14"],html[data-alt="1"] .v01 .la[data-la="14"],html[data-alt="1"] .v08 .la[data-la="14"]{filter:invert(1)}
+html[data-alt="1"] .v15 .la[data-la="14"]{filter:none}
+.btns>.la.lbtn{flex:none;width:clamp(92px,10vw,128px);aspect-ratio:1;margin:-18px 0 -18px auto}
+@media (max-width:560px){.lband.run .la[data-la="14"]+.la[data-la="14"]{display:none}}
+@media (prefers-reduced-motion:reduce){.lband.fly .la{animation:none;left:62%}.lband.run .la[data-la="02"]{animation:none;left:auto;right:6%}}
+html[data-hc="1"] .la,html[data-hc="1"] .lband{display:none!important}

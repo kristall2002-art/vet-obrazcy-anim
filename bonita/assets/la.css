@@ -18,5 +18,5 @@
 html[data-alt="1"] .v15 .la[data-la="14"]{filter:none}
 .btns>.la.lbtn{flex:none;width:clamp(150px,15vw,200px);aspect-ratio:16/9;margin:-14px 0 -14px auto}
 @media (max-width:560px){.lband.run .la[data-la="14"]+.la[data-la="14"]{display:none}}
-@media (prefers-reduced-motion:reduce){.lband.fly .la{animation:none;left:62%}.lband.run .la[data-la="02"]{animation:none;left:auto;right:12%;transform:scale(1.8)}}
+@media (prefers-reduced-motion:reduce){.lband.fly .la{animation:none;left:auto;right:3%}.lband.run .la[data-la="02"]{animation:none;left:50%;transform:translateX(-50%) scale(1.8)}}
 html[data-hc="1"] .la,html[data-hc="1"] .lband{display:none!important}

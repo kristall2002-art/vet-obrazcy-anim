@@ -1,22 +1,31 @@
-/* Готовые анимации на страницах сайта ветклиники (la_deco.py, 21.12): рядом с заголовком, полосой по верху блока, рядом с кнопкой */
+/* Готовые анимации на страницах сайта ветклиники (la_deco.py, 21.12): рядом с заголовком, полосой по верху блока, рядом с кнопкой.
+   Размеры заданы явно (старые WebView не знают свойства соотношения сторон); до загрузки анимации виден её неподвижный кадр anim/NN.webp */
 .lh{display:flex;align-items:center;gap:14px;margin:0 0 clamp(12px,1.6vw,18px)}
 .lh>h1,.lh>h2{margin:0;flex:1 1 auto;min-width:0}
-.lh>.la{flex:none;width:clamp(86px,10vw,132px);aspect-ratio:1}
-.la{pointer-events:none}
+.lh>.la{flex:none;width:clamp(86px,10vw,132px);height:clamp(86px,10vw,132px)}
+.la{pointer-events:none;background:center/contain no-repeat}
+.la.lo{background-image:none!important}
+.la[data-la="01"]{background-image:url(anim/01.webp)}
+.la[data-la="02"]{background-image:url(anim/02.webp)}
+.la[data-la="03"]{background-image:url(anim/03.webp)}
+.la[data-la="14"]{background-image:url(anim/14.webp)}
+.la[data-la="21"]{background-image:url(anim/21.webp)}
+.la[data-la="26"]{background-image:url(anim/26.webp)}
+.la[data-la="30"]{background-image:url(anim/30.webp)}
 .lbs{position:relative;overflow:hidden}
 .lbs>.wrap{position:relative;z-index:1}
-.lband{position:absolute;left:0;right:0;top:0;height:clamp(96px,10vw,132px);z-index:0;pointer-events:none}
+.lband{--bh:clamp(96px,10vw,132px);position:absolute;left:0;right:0;top:0;height:var(--bh);z-index:0;pointer-events:none}
 .sec.lbp{padding-top:calc(clamp(96px,10vw,132px) + 8px)}
-.lband .la{position:absolute;top:0;height:100%;aspect-ratio:1}
-.lband.fly .la{left:0;aspect-ratio:16/9;animation:lafly 24s linear infinite}
+.lband .la{position:absolute;top:0;height:100%;width:var(--bh)}
+.lband.fly .la{left:0;width:calc(var(--bh)*16/9);animation:lafly 24s linear infinite}
 @keyframes lafly{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
 .lband.run .la[data-la="14"]{left:8%;transform:rotate(90deg) scale(1.8)}
 .lband.run .la[data-la="14"]+.la[data-la="14"]{left:auto;right:8%}
-.lband.run .la[data-la="02"]{left:0;aspect-ratio:681/391;animation:larun 14s linear infinite}
+.lband.run .la[data-la="02"]{left:0;width:calc(var(--bh)*681/391);animation:larun 14s linear infinite}
 @keyframes larun{from{transform:translateX(-100%) scale(1.8)}to{transform:translateX(100vw) scale(1.8)}}
 .v15 .la[data-la="14"],html[data-alt="1"] .v01 .la[data-la="14"],html[data-alt="1"] .v08 .la[data-la="14"]{filter:invert(1)}
 html[data-alt="1"] .v15 .la[data-la="14"]{filter:none}
-.btns>.la.lbtn{flex:none;width:clamp(150px,15vw,200px);aspect-ratio:16/9;margin:-14px 0 -14px auto}
+.btns>.la.lbtn{flex:none;width:clamp(150px,15vw,200px);height:clamp(84px,8.44vw,112px);margin:-14px 0 -14px auto}
 @media (max-width:560px){.lband.run .la[data-la="14"]+.la[data-la="14"]{display:none}}
 @media (prefers-reduced-motion:reduce){.lband.fly .la{animation:none;left:auto;right:3%}.lband.run .la[data-la="02"]{animation:none;left:50%;transform:translateX(-50%) scale(1.8)}}
 html[data-hc="1"] .la,html[data-hc="1"] .lband{display:none!important}

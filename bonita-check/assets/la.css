@@ -10,7 +10,7 @@
 .la[data-la="03"]{background-image:url(anim/03.webp)}
 .la[data-la="21"]{background-image:url(anim/21.webp)}
 .la[data-la="30"]{background-image:url(anim/30.webp)}
-.lbs{position:relative;overflow:hidden}
+.lbs{position:relative;overflow:hidden;overflow:clip}   /* clip: блок нельзя прокрутить вбок, даже программно */
 .lbs>.wrap{position:relative;z-index:1}
 .lband{--bh:clamp(96px,10vw,132px);position:absolute;left:0;right:0;top:0;height:var(--bh);z-index:0;pointer-events:none}
 .sec.lbp{padding-top:calc(clamp(96px,10vw,132px) + 8px)}
@@ -20,9 +20,9 @@
 .lband.run .la[data-la="02"]{left:0;width:calc(var(--bh)*681/391);animation:larun 14s linear infinite}
 @keyframes larun{from{transform:translateX(-100%) scale(1.8)}to{transform:translateX(100vw) scale(1.8)}}
 /* следы за бегущим котёнком (la.js ставит их там, где он пробежал): проявляются и гаснут */
-.lband .lpaw{position:absolute;left:0;top:0;width:calc(var(--bh)*.17);height:calc(var(--bh)*.17);margin:calc(var(--bh)*-.085) 0 0 calc(var(--bh)*-.085);color:var(--fg);opacity:0;animation:lapaw 3.4s ease-out forwards}
+.lband .lpaw{position:absolute;left:0;top:0;width:calc(var(--bh)*.26);height:calc(var(--bh)*.26);margin:calc(var(--bh)*-.13) 0 0 calc(var(--bh)*-.13);color:var(--fg);opacity:0;animation:lapaw 3.4s ease-out forwards}
 .lband .lpaw svg{display:block;width:100%;height:100%;fill:currentColor}
-@keyframes lapaw{0%{opacity:0}10%{opacity:.4}65%{opacity:.32}100%{opacity:0}}
+@keyframes lapaw{0%{opacity:0}10%{opacity:.55}65%{opacity:.45}100%{opacity:0}}
 .btns>.la.lbtn{flex:none;width:clamp(150px,15vw,200px);height:clamp(84px,8.44vw,112px);margin:-14px 0 -14px auto}
 @media (prefers-reduced-motion:reduce){.lband.fly .la{animation:none;left:auto;right:3%}.lband.run .la[data-la="02"]{animation:none;left:50%;transform:translateX(-50%) scale(1.8)}}
 html[data-hc="1"] .la,html[data-hc="1"] .lband{display:none!important}
